@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AR Motherboard - Mode AR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- Skrip dimuat di <head> supaya komponen terdaftar sebelum scene dibaca -->
+<script src="libs/aframe.min.js"></script>
+<script src="libs/aframe-ar.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</head>
+<body class="stage" data-mode="ar">
+<a-scene embedded vr-mode-ui="enabled: false" loading-screen="enabled: false" device-orientation-permission-ui="enabled: false"
+  renderer="colorManagement: true; antialias: true; logarithmicDepthBuffer: true"
+  arjs="sourceType: webcam; trackingMethod: best; detectionMode: mono; debugUIEnabled: false; cameraParametersUrl: libs/data/camera_para.dat;"
+  gltf-model="dracoDecoderPath: https://www.gstatic.com/draco/versioned/decoders/1.5.6/">
+
+  <!-- Marker. Untuk marker lain: ganti url dengan file .patt buatan sendiri (lihat README) -->
+  <a-marker id="marker" type="pattern" url="libs/data/patt.hiro"
+    smooth="true" smoothCount="10" smoothTolerance="0.01" smoothThreshold="5">
+    <a-entity id="pivot">
+      <a-entity id="board"></a-entity>
+    </a-entity>
+  </a-marker>
+
+  <a-entity light="type: ambient; color: #ffffff; intensity: 0.9"></a-entity>
+  <a-entity light="type: directional; color: #ffffff; intensity: 1.2" position="1 3 2"></a-entity>
+  <a-entity light="type: directional; color: #ffffff; intensity: 0.5" position="-2 1 -1"></a-entity>
+  <a-entity camera></a-entity>
+</a-scene>
+</body>
+</html>
